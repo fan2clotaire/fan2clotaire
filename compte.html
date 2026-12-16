@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mon compte - Fan2Clotaire</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: var(--theme-text, #ffffff);
+            background: var(--theme-background, #111827);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 20px;
+            background: var(--theme-card, #1f2937);
+            border: 1px solid var(--theme-border, #374151);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 14px;
+            background: rgba(128, 128, 128, 0.12);
+        }
+
+        .section h2 {
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        p {
+            overflow-wrap: anywhere;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 1px solid var(--theme-border, #4b5563);
+            background: var(--theme-background, #111827);
+            color: var(--theme-text, white);
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 10px;
+            background: var(--theme-accent, #6366f1);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            filter: brightness(1.15);
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .discord-button {
+            background: #5865F2;
+        }
+
+        .logout-button {
+            background: #dc2626;
+        }
+
+        .admin-button {
+            background: #d97706;
+            display: none;
+        }
+
+        #message {
+            text-align: center;
+            min-height: 22px;
+            margin-top: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Mon compte</h1>
+
+        <div class="section">
+            <h2>Informations personnelles</h2>
+
+            <p id="email">Chargement...</p>
+
+            <p id="username"></p>
+
+            <p id="role"></p>
+        </div>
+
+        <div class="section">
+
+            <h2>Modifier mon pseudo</h2>
+
+            <input
+                type="text"
+                id="nouveau-username"
+                placeholder="Nouveau pseudo"
+                maxlength="30"
+            >
+
+            <button id="modifier-username">
+                Modifier le pseudo
+            </button>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Comptes associés</h2>
+
+            <p>
+                Associe ton compte Discord à ton compte Fan2Clotaire
+                pour pouvoir utiliser les deux méthodes de connexion.
+            </p>
+
+            <p id="discord-status" class="status">
+                Vérification de Discord...
+            </p>
+
+            <button
+                type="button"
+                class="discord-button"
+                id="discord-link"
+            >
+                Associer mon compte Discord
+            </button>
+
+        </div>
+
+        <button
+            id="admin-bouton"
+            class="admin-button"
+            type="button"
+        >
+            👑 Administration
+        </button>
+
+        <button
+            id="deconnexion"
+            class="logout-button"
+            type="button"
+        >
+            Se déconnecter
+        </button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <!-- Chargement de Supabase avant theme.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="theme.js"></script>
+
+    <script>
+
+        const SUPABASE_URL =
+            "https://snnclgjspwninjxnimza.supabase.co";
+
+        const SUPABASE_KEY =
+            "sb_publishable_9lcVcbpeH8b64j2jD9w7Xw_xzfshZk2";
+
+        const supabaseClient =
+            window.supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_KEY
+            );
+
+        const message =
+            document.getElementById("message");
+
+        let utilisateurActuel = null;
+
+        // Vérification de la connexion
+        async function verifierConnexion() {
+
+            const {
+                data: { user },
+                error
+            } = await supabaseClient.auth.getUser();
+
+            if (error || !user) {
+
+                window.location.href = "connexion.html";
+                return;
+            }
+
+            utilisateurActuel = user;
+
+            // Informations du compte
+            document.getElementById("email").textContent =
+                user.email
+                    ? "Connecté avec : " + user.email
+                    : "Connecté avec : Discord";
+
+            const username =
+                user.user_metadata?.username ||
+                user.user_metadata?.full_name ||
+                user.user_metadata?.name ||
+                user.email?.split("@")[0] ||
+                "Utilisateur";
+
+            // Vérification de Discord
+            verifierDiscord(user);
+
+            // Recherche du profil
+            message.textContent = "Chargement du profil...";
+
+            const {
+                data: profil,
+                error: profilError
+            } = await supabaseClient
+                .from("profiles")
+                .select("*")
+                .eq("user_id", user.id)
+                .maybeSingle();
+
+            if (profilError) {
+
+                console.error(profilError);
+
+                message.textContent =
+                    "Erreur lors de la recherche du profil.";
+
+                return;
+            }
+
+            // Création du profil si nécessaire
+            if (!profil) {
+
+                const {
+                    data: nouveauProfil,
+                    error: creationError
+                } = await supabaseClient
+                    .from("profiles")
+                    .insert({
+                        user_id: user.id,
+                        username: username
+                    })
+                    .select()
+                    .single();
+
+                if (creationError) {
+
+                    console.error(creationError);
+
+                    message.textContent =
+                        "Erreur lors de la création du profil.";
+
+                    return;
+                }
+
+                afficherProfil(nouveauProfil);
+
+                message.textContent =
+                    "Profil créé avec succès !";
+
+            } else {
+
+                afficherProfil(profil);
+
+                message.textContent =
+                    "Profil chargé !";
+            }
+        }
+
+        // Affichage du profil
+        function afficherProfil(profil) {
+
+            document.getElementById("username").textContent =
+                "Pseudo : " + profil.username;
+
+            document.getElementById("role").textContent =
+                "Rôle : " + (profil.role || "user");
+
+            if (profil.role === "admin") {
+
+                document.getElementById("admin-bouton").style.display =
+                    "block";
+            }
+        }
+
+        // Vérification de la liaison Discord
+        function verifierDiscord(user) {
+
+            const discordLie =
+                user.identities?.some(
+                    identity => identity.provider === "discord"
+                );
+
+            const bouton =
+                document.getElementById("discord-link");
+
+            const statut =
+                document.getElementById("discord-status");
+
+            if (discordLie) {
+
+                statut.textContent =
+                    "✅ Ton compte Discord est associé.";
+
+                bouton.textContent =
+                    "Compte Discord déjà associé";
+
+                bouton.disabled = true;
+
+            } else {
+
+                statut.textContent =
+                    "❌ Aucun compte Discord associé.";
+
+                bouton.textContent =
+                    "Associer mon compte Discord";
+
+                bouton.disabled = false;
+            }
+        }
+
+        // Association Discord
+        document
+            .getElementById("discord-link")
+            .addEventListener("click", async () => {
+
+                if (!utilisateurActuel) {
+
+                    window.location.href = "connexion.html";
+                    return;
+                }
+
+                message.textContent =
+                    "Redirection vers Discord...";
+
+                const redirectUrl =
+                    new URL(
+                        "compte.html",
+                        window.location.href
+                    ).href;
+
+                const { error } =
+                    await supabaseClient.auth.linkIdentity({
+                        provider: "discord",
+                        options: {
+                            redirectTo: redirectUrl,
+                            scopes: "identify"
+                        }
+                    });
+
+                if (error) {
+
+                    console.error(error);
+
+                    message.textContent =
+                        "Erreur lors de l'association : " +
+                        error.message;
+                }
+            });
+
+        // Modification du pseudo
+        document
+            .getElementById("modifier-username")
+            .addEventListener("click", async () => {
+
+                const nouveauUsername =
+                    document
+                        .getElementById("nouveau-username")
+                        .value.trim();
+
+                if (!nouveauUsername) {
+
+                    message.textContent =
+                        "Entre un nouveau pseudo.";
+
+                    return;
+                }
+
+                if (!utilisateurActuel) {
+
+                    window.location.href = "connexion.html";
+                    return;
+                }
+
+                const { error } =
+                    await supabaseClient
+                        .from("profiles")
+                        .update({
+                            username: nouveauUsername
+                        })
+                        .eq("user_id", utilisateurActuel.id);
+
+                if (error) {
+
+                    console.error(error);
+
+                    message.textContent =
+                        "Erreur lors de la modification.";
+
+                    return;
+                }
+
+                document.getElementById("username").textContent =
+                    "Pseudo : " + nouveauUsername;
+
+                document.getElementById("nouveau-username").value = "";
+
+                message.textContent =
+                    "Pseudo modifié avec succès !";
+            });
+
+        // Déconnexion
+        document
+            .getElementById("deconnexion")
+            .addEventListener("click", async () => {
+
+                const { error } =
+                    await supabaseClient.auth.signOut();
+
+                if (error) {
+
+                    message.textContent =
+                        "Erreur lors de la déconnexion.";
+
+                    return;
+                }
+
+                window.location.href = "connexion.html";
+            });
+
+        // Administration
+        document
+            .getElementById("admin-bouton")
+            .addEventListener("click", () => {
+
+                window.location.href = "admin.html";
+            });
+
+        // Démarrage
+        verifierConnexion();
+
+    </script>
+
+</body>
+</html>

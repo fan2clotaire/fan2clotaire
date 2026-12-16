@@ -1,6 +1,11 @@
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #0b1120 0%, #111827 52%, #1e1b4b 100%) fixed;
+
+    background-image: url("https://www.tables-auberges.com/storage/uploads/2013/10/scary-halloween-pumpkins-stairs-arrangement-min-1024x683.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
 
     color: white;
     text-align: center;
@@ -273,7 +278,7 @@ p {
 
 h1,
 h2 {
-    
+    font-family: "Creepster", cursive;
 }
 
 button,
@@ -304,6 +309,57 @@ a:hover {
         0 0 30px rgba(140, 0, 255, 0.25);
 }
 
+.chauves-souris {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.chauves-souris span {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.7;
+    animation: volBat 18s linear infinite;
+}
+
+.chauves-souris span:nth-child(1) {
+    top: 15%;
+    left: -50px;
+    animation-delay: 0s;
+}
+
+.chauves-souris span:nth-child(2) {
+    top: 35%;
+    left: -50px;
+    font-size: 18px;
+    animation-delay: 6s;
+}
+
+.chauves-souris span:nth-child(3) {
+    top: 65%;
+    left: -50px;
+    font-size: 28px;
+    animation-delay: 12s;
+}
+
+@keyframes volBat {
+    0% {
+        transform: translateX(-60px) translateY(0);
+    }
+
+    50% {
+        transform: translateX(50vw) translateY(-25px);
+    }
+
+    100% {
+        transform: translateX(110vw) translateY(10px);
+    }
+}
 
 h1 {
     text-shadow:
@@ -345,6 +401,15 @@ h1 {
     text-shadow: 0 0 15px rgba(255, 153, 0, 0.8);
 }
 
+.toiles-halloween {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
 
 .toile {
     position: absolute;
@@ -362,6 +427,79 @@ h1 {
     right: 10px;
 }
 
+.lune-halloween {
+    position: fixed;
+    top: 35px;
+    right: 40px;
+
+    font-size: 55px;
+    opacity: 0.75;
+
+    filter: drop-shadow(0 0 12px rgba(255, 140, 0, 0.8));
+
+    pointer-events: none;
+    z-index: 1;
+
+    animation: luneHalloween 4s ease-in-out infinite;
+}
+
+@keyframes luneHalloween {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.citrouilles-halloween {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 15px 0 30px;
+    pointer-events: none;
+}
+
+.citrouilles-halloween span {
+    font-size: 30px;
+    display: inline-block;
+    animation: citrouilleHalloween 3s ease-in-out infinite;
+}
+
+.citrouilles-halloween span:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.citrouilles-halloween span:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes citrouilleHalloween {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(4deg);
+    }
+}
+
+#halloween-intro {
+    position: fixed;
+    inset: 0;
+
+    background: #080008;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 99999;
+
+    animation: disparitionHalloween 2.5s ease forwards;
+}
 
 .intro-pumpkin {
     font-size: 80px;
@@ -372,7 +510,7 @@ h1 {
 .intro-text {
     margin-top: 15px;
 
-    
+    font-family: "Creepster", cursive;
     font-size: 32px;
     color: #ff6600;
 
@@ -383,6 +521,17 @@ h1 {
     animation: apparitionTexte 1.2s ease;
 }
 
+@keyframes disparitionHalloween {
+    0%, 60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
 
 @keyframes apparitionCitrouille {
     0% {
@@ -537,7 +686,7 @@ h1 {
 }
 
 .personne-bouton span {
-    
+    font-family: "Creepster", cursive;
     font-size: 22px;
 }
 

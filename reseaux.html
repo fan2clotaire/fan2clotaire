@@ -1,33 +1,522 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827"><title>Mes réseaux sociaux | Fan2Clotaire</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site-core.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Arial,sans-serif;color:#fff}
-a{color:inherit;text-decoration:none}.navbar{width:100%;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(15,23,42,.88);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(15px);position:sticky;top:0;z-index:100}
-.logo{font-size:21px;font-weight:800;white-space:nowrap}.nav-links{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}.nav-links a{font-size:13px;font-weight:600;color:#cbd5e1}.nav-links a:hover,.nav-links a.active{color:#a5b4fc}.nav-actions{display:flex;align-items:center;gap:10px}.account-button,.settings-button{border:1px solid rgba(255,255,255,.15);color:white;background:rgba(255,255,255,.08);cursor:pointer}.account-button{padding:10px 15px;border-radius:12px;font-weight:700;font-size:13px}.settings-button{width:40px;height:40px;border-radius:50%;font-size:17px}.settings-wrapper{position:relative}.settings-menu{display:none;position:absolute;top:50px;right:0;min-width:190px;padding:8px;border-radius:13px;background:#201e43;border:1px solid rgba(255,255,255,.12)}.settings-menu.open{display:block}.settings-menu a{display:block;padding:11px;border-radius:8px;font-size:13px;color:#e2e8f0}.settings-menu a:hover{background:rgba(255,255,255,.09)}
-.container{width:min(1100px,90%);margin:auto;padding:70px 0 55px}.intro{text-align:center;margin-bottom:45px}.intro-icon{width:76px;height:76px;display:grid;place-items:center;margin:0 auto 22px;border-radius:24px;font-size:32px;background:linear-gradient(135deg,#6366f1,#8b5cf6)}.intro h1{margin:0 0 14px;font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-1.5px}.intro p{margin:0;color:#cbd5e1;font-size:15px;line-height:1.7}.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.social-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:235px;padding:25px;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.075);backdrop-filter:blur(14px)}.social-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;margin-bottom:19px;color:white;background:var(--accent);font-size:25px}.social-card h2{margin:0 0 7px;font-size:19px;font-weight:800}.social-card .handle{margin:0 0 18px;color:#cbd5e1;font-size:13px}.record-box{width:100%;margin-top:auto;padding:13px 15px;border:1px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(0,0,0,.2)}.record-label{display:block;margin-bottom:6px;color:#a5b4fc;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}.record-value{font-size:21px;font-weight:800}.record-help{display:block;margin-top:4px;color:#94a3b8;font-size:11px}.instagram{--accent:#e1306c}.tiktok{--accent:#111}.youtube{--accent:#ff0033}.twitch{--accent:#9146ff}.discord{--accent:#5865f2}.whatsapp{--accent:#25d366}.notice{margin-top:30px;text-align:center;color:#94a3b8;font-size:12px}footer{padding:25px 15px;text-align:center;color:#94a3b8;border-top:1px solid rgba(255,255,255,.08);font-size:12px}
-@media(max-width:850px){.navbar{flex-wrap:wrap}.nav-links{order:3;width:100%;gap:15px}.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.navbar{padding:15px 5%}.logo{font-size:18px}.nav-links{gap:12px}.nav-links a{font-size:11px}.account-button{padding:9px 11px;font-size:11px}.container{padding-top:45px}.social-grid{grid-template-columns:1fr}.social-card{min-height:215px}}
-</style></head><body>
-<header class="navbar"><a href="index.html" class="logo">Fan2Clotaire</a>
-<nav class="nav-links"><a href="index.html">Accueil</a><a href="jeux.html">Jeux</a><a href="reseaux.html" class="active">Réseaux sociaux</a></nav>
-<div class="nav-actions"><a href="connexion.html" class="account-button" id="account-button">Mon compte</a><div class="settings-wrapper"><button class="settings-button" id="settings-button" aria-label="Ouvrir les paramètres" aria-expanded="false"><i class="fa-solid fa-gear"></i></button><div class="settings-menu" id="settings-menu"><a href="index.html"><i class="fa-solid fa-house"></i> Accueil</a><a href="compte.html"><i class="fa-solid fa-user"></i> Mon compte</a></div></div></div></header>
-<main class="container"><section class="intro"><div class="intro-icon"><i class="fa-solid fa-share-nodes"></i></div><h1>Mes réseaux sociaux</h1><p>Retrouve Fan2Clotaire sur toutes mes plateformes !<br>Voici les records de followers et d'abonnés obtenus.</p></section>
-<section class="social-grid">
-<article class="social-card instagram"><div class="social-icon"><i class="fa-brands fa-instagram"></i></div><h2>Instagram</h2><p class="handle">@fan2clotaire</p><div class="record-box"><span class="record-label">49</span><span class="record-value">49</span><span class="record-help">Nombre maximal atteint</span></div></article>
-<article class="social-card tiktok"><div class="social-icon"><i class="fa-brands fa-tiktok"></i></div><h2>TikTok</h2><p class="handle">@fan2clotaire</p><div class="record-box"><span class="record-label">179</span><span class="record-value">182</span><span class="record-help">Nombre maximal atteint</span></div></article>
-<article class="social-card tiktok"><div class="social-icon"><i class="fa-brands fa-tiktok"></i></div><h2>Compte TikTok secondaire</h2><p class="handle">@secte2clotaire</p><div class="record-box"><span class="record-label">47</span><span class="record-value">47</span><span class="record-help">Nombre maximal atteint</span></div></article>
-<article class="social-card youtube"><div class="social-icon"><i class="fa-brands fa-youtube"></i></div><h2>YouTube</h2><p class="handle">@fan2clotaire</p><div class="record-box"><span class="record-label">27</span><span class="record-value">27</span><span class="record-help">Nombre maximal atteint</span></div></article>
-<article class="social-card twitch"><div class="social-icon"><i class="fa-brands fa-twitch"></i></div><h2>Twitch</h2><p class="handle">fan2clotaire</p><div class="record-box"><span class="record-label">663</span><span class="record-value">663</span><span class="record-help">Nombre maximal atteint</span></div></article>
-<article class="social-card discord"><div class="social-icon"><i class="fa-brands fa-discord"></i></div><h2>Discord</h2><p class="handle">Communauté Fan2Clotaire</p><div class="record-box"><span class="record-label">28</span><span class="record-value">34</span><span class="record-help">Nombre maximal atteint</span></div></article>
-<article class="social-card whatsapp"><div class="social-icon"><i class="fa-brands fa-whatsapp"></i></div><h2>WhatsApp</h2><p class="handle">Chaîne Fan2Clotaire</p><div class="record-box"><span class="record-label">17</span><span class="record-value">17</span><span class="record-help">Nombre maximal atteint</span></div></article>
-</section><p class="notice">Les cartes affichent uniquement les records : aucun bouton ni lien externe n'est actif.</p></main>
-<footer>© <span id="year"></span> Fan2Clotaire</footer>
-<script>const settingsButton=document.getElementById('settings-button');const settingsMenu=document.getElementById('settings-menu');settingsButton.addEventListener('click',()=>{const open=settingsMenu.classList.toggle('open');settingsButton.setAttribute('aria-expanded',String(open));});document.addEventListener('click',event=>{if(!event.target.closest('.settings-wrapper')){settingsMenu.classList.remove('open');settingsButton.setAttribute('aria-expanded','false');}});document.getElementById('year').textContent=new Date().getFullYear();</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</body></html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17152f">
+    <title>Mes réseaux sociaux | Fan2Clotaire</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            background:
+                radial-gradient(ellipse at top left, rgba(124, 58, 237, .22), transparent 45%),
+                linear-gradient(135deg, #111827, #1e1b4b 55%, #312e81);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: rgba(15, 15, 35, .65);
+            border-bottom: 1px solid rgba(255,255,255,.09);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 800;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #a78bfa;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-button,
+        .settings-button {
+            border: 1px solid rgba(255,255,255,.15);
+            color: white;
+            background: rgba(255,255,255,.08);
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .account-button {
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .settings-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 17px;
+        }
+
+        .account-button:hover,
+        .settings-button:hover {
+            background: rgba(167,139,250,.25);
+            border-color: #a78bfa;
+        }
+
+        .settings-wrapper {
+            position: relative;
+        }
+
+        .settings-menu {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            min-width: 190px;
+            padding: 8px;
+            border-radius: 13px;
+            background: #201e43;
+            border: 1px solid rgba(255,255,255,.12);
+            box-shadow: 0 12px 35px rgba(0,0,0,.3);
+        }
+
+        .settings-menu.open {
+            display: block;
+        }
+
+        .settings-menu a {
+            display: block;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #e2e8f0;
+        }
+
+        .settings-menu a:hover {
+            background: rgba(255,255,255,.09);
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+            padding: 75px 0 55px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .intro-icon {
+            width: 76px;
+            height: 76px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            border-radius: 24px;
+            font-size: 32px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            box-shadow: 0 12px 35px rgba(99,102,241,.3);
+        }
+
+        .intro h1 {
+            margin: 0 0 14px;
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .intro p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .social-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 225px;
+            padding: 25px;
+            border-radius: 22px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: rgba(255,255,255,.075);
+            backdrop-filter: blur(14px);
+            transition: transform .25s, border-color .25s, background .25s;
+        }
+
+        .social-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            background: rgba(255,255,255,.11);
+        }
+
+        .social-card::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            right: -45px;
+            top: -45px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: .13;
+            filter: blur(25px);
+            pointer-events: none;
+        }
+
+        .social-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            margin-bottom: 19px;
+            color: white;
+            background: var(--accent);
+            font-size: 25px;
+        }
+
+        .social-card h2 {
+            margin: 0 0 7px;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .social-card p {
+            margin: 0 0 20px;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: auto;
+            padding: 10px 15px;
+            border-radius: 10px;
+            color: white;
+            background: rgba(255,255,255,.12);
+            font-size: 13px;
+            font-weight: 700;
+            transition: background .2s;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+        }
+
+        .instagram { --accent: #e1306c; }
+        .tiktok { --accent: #111111; }
+        .youtube { --accent: #ff0033; }
+        .twitch { --accent: #9146ff; }
+        .discord { --accent: #5865f2; }
+        .whatsapp { --accent: #25d366; }
+
+        .notice {
+            margin-top: 35px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        footer {
+            padding: 25px 15px;
+            text-align: center;
+            color: #94a3b8;
+            border-top: 1px solid rgba(255,255,255,.08);
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                gap: 15px;
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .account-button {
+                padding: 9px 11px;
+                font-size: 11px;
+            }
+
+            .container {
+                padding-top: 50px;
+            }
+
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-card {
+                min-height: 205px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Fan2Clotaire</a>
+
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="jeux.html">Jeux</a>
+            <a href="monnaie.html">Boutique</a>
+            <a href="reseaux.html" class="active">Réseaux sociaux</a>
+            <a href="forum.html">Forum</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="connexion.html" class="account-button" id="account-button">
+                Mon compte
+            </a>
+
+            <div class="settings-wrapper">
+                <button class="settings-button" id="settings-button"
+                        aria-label="Ouvrir les paramètres" aria-expanded="false">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+
+                <div class="settings-menu" id="settings-menu">
+                    <a href="index.html">
+                        <i class="fa-solid fa-house"></i> Accueil
+                    </a>
+                    <a href="compte.html">
+                        <i class="fa-solid fa-user"></i> Mon compte
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <div class="intro-icon">
+                <i class="fa-solid fa-share-nodes"></i>
+            </div>
+
+            <h1>Mes réseaux sociaux</h1>
+            <p>
+                Retrouve Fan2Clotaire sur toutes mes plateformes !
+                <br>
+                Abonne-toi pour ne rien manquer de l'actualité.
+            </p>
+        </section>
+
+        <section class="social-grid">
+            <article class="social-card instagram">
+                <div class="social-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <h2>Instagram</h2>
+                <p>@fan2clotaire</p>
+                <a class="social-link" href="https://www.instagram.com/fan2clotaire/"
+                   target="_blank" rel="noopener noreferrer">
+                    Voir le profil <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <article class="social-card tiktok">
+                <div class="social-icon">
+                    <i class="fa-brands fa-tiktok"></i>
+                </div>
+                <h2>TikTok</h2>
+                <p>@fan2clotaire</p>
+                <a class="social-link" href="https://www.tiktok.com/@fan2clotaire"
+                   target="_blank" rel="noopener noreferrer">
+                    Voir le profil <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <!-- Nouveau compte TikTok -->
+            <article class="social-card tiktok">
+                <div class="social-icon">
+                    <i class="fa-brands fa-tiktok"></i>
+                </div>
+                <h2>Rejoins notre régime communiste Tonnerois</h2>
+                <p>@ctdgrcc</p>
+                <a class="social-link" href="https://tiktok.com/@ctdgrcc"
+                   target="_blank" rel="noopener noreferrer">
+                    Rejoindre <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <article class="social-card youtube">
+                <div class="social-icon">
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+                <h2>YouTube</h2>
+                <p>@fan2clotaire</p>
+                <a class="social-link" href="https://www.youtube.com/@fan2clotaire"
+                   target="_blank" rel="noopener noreferrer">
+                    Voir la chaîne <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <article class="social-card twitch">
+                <div class="social-icon">
+                    <i class="fa-brands fa-twitch"></i>
+                </div>
+                <h2>Twitch</h2>
+                <p>fan2clotaire</p>
+                <a class="social-link" href="https://www.twitch.tv/fan2clotaire"
+                   target="_blank" rel="noopener noreferrer">
+                    Voir la chaîne <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <article class="social-card discord">
+                <div class="social-icon">
+                    <i class="fa-brands fa-discord"></i>
+                </div>
+                <h2>Discord</h2>
+                <p>Rejoins la communauté Fan2Clotaire</p>
+                <a class="social-link" href="https://discord.gg/8y5YcgWTj4"
+                   target="_blank" rel="noopener noreferrer">
+                    Rejoindre <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <article class="social-card whatsapp">
+                <div class="social-icon">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h2>WhatsApp</h2>
+                <p>Retrouve ma chaîne WhatsApp</p>
+                <a class="social-link" href="https://whatsapp.com/channel/0029VbDUswpLCoXAkMuIts0p"
+                   target="_blank" rel="noopener noreferrer" id="whatsapp-link">
+                    Suivre la chaîne <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+        </section>
+
+        <p class="notice">
+            Les liens ouvrent les plateformes dans un nouvel onglet.
+        </p>
+    </main>
+
+    <footer>
+        © <span id="year"></span> Fan2Clotaire — Vous n'avez aucun droit(s).
+    </footer>
+
+    <script>
+        // Menu des paramètres
+        const settingsButton = document.getElementById("settings-button");
+        const settingsMenu = document.getElementById("settings-menu");
+
+        settingsButton.addEventListener("click", () => {
+            const isOpen = settingsMenu.classList.toggle("open");
+            settingsButton.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!event.target.closest(".settings-wrapper")) {
+                settingsMenu.classList.remove("open");
+                settingsButton.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        // Année automatique
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Vérification du lien WhatsApp
+        const whatsappLink = document.getElementById("whatsapp-link");
+
+        if (whatsappLink.getAttribute("href") === "LIEN_DE_TA_CHAINE_WHATSAPP") {
+            whatsappLink.addEventListener("click", (event) => {
+                event.preventDefault();
+                alert("Le lien de la chaîne WhatsApp n'a pas encore été configuré.");
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

@@ -1,16 +1,71 @@
-/* Fan2Clotaire v3.1 : les themes personnalises sont desactives.
-   Tous les visiteurs utilisent maintenant site-core.css. */
-(function () {
-  const fixed = {
-    "--theme-background": "#111827",
-    "--theme-accent": "#6366f1",
-    "--theme-secondary": "#8b5cf6",
-    "--theme-card": "rgba(255,255,255,.07)",
-    "--theme-border": "rgba(255,255,255,.12)",
-    "--theme-button": "#6366f1",
-    "--theme-text": "#ffffff",
-    "--theme-text-secondary": "#a1a1aa",
-    "--theme-metallic": "none"
-  };
-  Object.entries(fixed).forEach(([key, value]) => document.documentElement.style.setProperty(key, value));
-})();
+async function chargerThemeUtilisateur() {
+    try {
+        const {
+            data: themeUtilisateur,
+            error: erreurTheme
+        } = await themeClient
+            .from("themes_utilisateurs")
+            .select(`
+                theme_id,
+                option_metallique,
+                option_degrade,
+                couleur_secondaire,
+                couleur_personnalisee
+            `)
+            .maybeSingle();
+
+        if (erreurTheme) {
+            console.error(
+                "Erreur récupération thème utilisateur :",
+                erreurTheme
+            );
+            return false;
+        }
+
+        if (!themeUtilisateur || !themeUtilisateur.theme_id) {
+            console.warn("Aucun thème actif trouvé.");
+            reinitialiserFond();
+            return false;
+        }
+
+        let themeComplet = { ...themeUtilisateur };
+
+        if (themeUtilisateur.theme_id === "theme-exclusif") {
+            const {
+                data: themes,
+                error: erreurCatalogue
+            } = await themeClient.rpc("lister_themes_boutique");
+
+            if (erreurCatalogue) {
+                console.error(
+                    "Erreur récupération du catalogue des thèmes :",
+                    erreurCatalogue
+                );
+                return false;
+            }
+
+            const themeCatalogue = (themes || []).find(
+                theme => theme.id === themeUtilisateur.theme_id
+            );
+
+            if (!themeCatalogue) {
+                console.error(
+                    "Le thème exclusif est absent du catalogue ou inactif."
+                );
+                return false;
+            }
+
+            themeComplet = {
+                ...themeComplet,
+                ...themeCatalogue
+            };
+        }
+
+        appliquerTheme(themeComplet);
+        return true;
+
+    } catch (error) {
+        console.error("Erreur système thème :", error);
+        return false;
+    }
+}

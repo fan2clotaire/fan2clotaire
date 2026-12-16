@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration - Fan2Clotaire</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:35px 20px;font-family:Arial,sans-serif;background:#0f172a;color:white}
+button,input,textarea,select{font:inherit}
+.bouton-accueil{display:block;width:fit-content;margin:0 auto 25px;padding:10px 18px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:white;text-decoration:none;font-weight:bold}
+h1{text-align:center;margin-bottom:10px;font-size:32px}
+#message{text-align:center;color:#94a3b8;margin-bottom:25px}
+.statut-live{display:block;text-align:center;margin-bottom:25px;color:#22c55e;font-size:13px}
+#recherche-utilisateur{display:block;width:100%;max-width:600px;margin:0 auto 30px;padding:14px 18px;border:1px solid #334155;border-radius:12px;background:#1e293b;color:white;font-size:16px}
+.stats-admin{width:100%;max-width:900px;margin:0 auto 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat-admin,.panel{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:20px}
+.stat-admin{text-align:center}
+.stat-admin span,.stat-admin strong{display:block;font-size:28px;margin-bottom:8px}
+.stat-admin small,.description{color:#94a3b8}
+.conteneur{width:100%;max-width:900px;margin:40px auto 0}
+.conteneur h2{text-align:center;font-size:27px}
+.description{text-align:center;margin-bottom:25px}
+#liste-utilisateurs,#liste-codes,#liste-actualites{display:flex;flex-direction:column;gap:12px}
+.utilisateur,.code-card,.actualite-card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+.utilisateur p{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.choix-role,.input-code,.input-actualite{padding:11px 13px;border-radius:9px;border:1px solid #475569;background:#0f172a;color:white;outline:none}
+.choix-role{margin-left:auto}
+button{border:0;border-radius:9px;padding:10px 14px;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bouton-role,.bouton-modifier{background:#4f46e5}
+.bouton-creer,.bouton-publier{background:#16a34a}
+.bouton-desactiver{background:#ca8a04}
+.bouton-supprimer{background:#dc2626}
+.form-codes{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px}
+.creation-code,.form-actualite{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px;margin-bottom:20px}
+.creation-code h3,.form-actualite h3{margin-top:0}
+.code-header,.actualite-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.code-nom,.actualite-titre{font-size:19px;font-weight:bold}
+.code-statut{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.code-actif,.actualite-publiee{color:#4ade80}
+.code-inactif,.actualite-masquee{color:#f87171}
+.code-infos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.code-info{padding:12px;border-radius:10px;background:#0f172a;text-align:center}
+.code-info strong,.code-info small{display:block}
+.code-info small{color:#94a3b8}
+.code-actions,.actualite-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.input-actualite{width:100%;margin-bottom:12px}
+textarea.input-actualite{min-height:140px;resize:vertical}
+.form-actualite label{display:block;margin:8px 0;font-weight:bold}
+.actualite-contenu{white-space:pre-wrap;overflow-wrap:anywhere;color:#cbd5e1;margin:14px 0}
+.actualite-date{font-size:12px;color:#94a3b8}
+.actualite-vide,.chargement{padding:25px;text-align:center;color:#94a3b8;background:#1e293b;border:1px solid #334155;border-radius:14px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){
+body{padding:25px 12px}
+h1{font-size:26px}
+.stats-admin{grid-template-columns:repeat(2,1fr)}
+.utilisateur p{flex-direction:column;align-items:flex-start}
+.choix-role{margin-left:0;width:100%}
+.bouton-role{width:100%}
+.form-codes,.code-infos{grid-template-columns:1fr}
+.code-actions,.actualite-actions{flex-direction:column}
+.code-actions button,.actualite-actions button{width:100%}
+}
+@media(max-width:400px){.stats-admin{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="bouton-accueil">🏠 Retour à l'accueil</a>
+
+<h1>Administration 👑</h1>
+<p id="message">Vérification des permissions...</p>
+<span class="statut-live">🟢 Synchronisation en direct</span>
+
+<!-- UTILISATEURS -->
+<section class="conteneur">
+<h2>👥 Gestion des utilisateurs</h2>
+
+<input type="text" id="recherche-utilisateur"
+placeholder="🔎 Rechercher un utilisateur">
+
+<div class="stats-admin">
+<div class="stat-admin"><span>👥</span><strong id="total-utilisateurs">0</strong><small>Utilisateurs</small></div>
+<div class="stat-admin"><span>👑</span><strong id="total-admins">0</strong><small>Administrateurs</small></div>
+<div class="stat-admin"><span>🛡️</span><strong id="total-moderateurs">0</strong><small>Modérateurs</small></div>
+<div class="stat-admin"><span>🚫</span><strong id="total-suspendus">0</strong><small>Suspendus</small></div>
+</div>
+
+<div id="liste-utilisateurs"></div>
+</section>
+
+<!-- CODES -->
+<section class="conteneur">
+<h2>🎟️ Gestion des codes</h2>
+<p class="description">Crée et gère les codes permettant de gagner des Clocoins.</p>
+
+<div class="creation-code">
+<h3>➕ Créer un nouveau code</h3>
+<div class="form-codes">
+<input class="input-code" id="nouveau-code" placeholder="Code" maxlength="50">
+<input class="input-code" type="number" id="nouvelle-recompense" placeholder="Clocoins" min="1">
+<input class="input-code" type="number" id="nouvelle-limite" placeholder="Utilisations max" min="1">
+<button class="bouton-creer" onclick="creerNouveauCode()">Créer</button>
+</div>
+</div>
+
+<div id="liste-codes"><div class="chargement">Chargement des codes...</div></div>
+</section>
+
+<!-- ACTUALITÉS -->
+<section class="conteneur">
+<h2>📰 Gestion des actualités</h2>
+<p class="description">Publie les nouveautés et annonces de Fan2Clotaire sur la page d'accueil.</p>
+
+<div class="form-actualite">
+<h3 id="titre-formulaire-actualite">➕ Créer une actualité</h3>
+
+<input type="hidden" id="actualite-id">
+
+<label for="actualite-titre">Titre de l'actualité</label>
+<input class="input-actualite" id="actualite-titre"
+type="text" maxlength="150" placeholder="Ex : Nouvelle mise à jour Fan2Clotaire">
+
+<label for="actualite-contenu">Contenu</label>
+<textarea class="input-actualite" id="actualite-contenu"
+maxlength="10000" placeholder="Écris ici le contenu de ton annonce..."></textarea>
+
+<div class="form-actions">
+<button class="bouton-publier" id="bouton-enregistrer-actualite"
+onclick="enregistrerActualite()">🚀 Publier l'actualité</button>
+<button class="bouton-modifier" id="bouton-annuler-actualite"
+onclick="annulerModificationActualite()" style="display:none">Annuler</button>
+</div>
+</div>
+
+<div id="liste-actualites">
+<div class="chargement">Chargement des actualités...</div>
+</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL="https://snnclgjspwninjxnimza.supabase.co";
+const SUPABASE_KEY="sb_publishable_9lcVcbpeH8b64j2jD9w7Xw_xzfshZk2";
+
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let utilisateursActuels=[];
+let codesActuels=[];
+let actualitesActuelles=[];
+let synchronisationActualites=null;
+
+/* =====================================================
+   SÉCURITÉ ET ADMINISTRATION
+===================================================== */
+
+async function verifierAdmin(){
+    const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+
+    if(userError||!user){
+        window.location.href="connexion.html";
+        return;
+    }
+
+    const {data:profil,error}=await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("user_id",user.id)
+        .maybeSingle();
+
+    if(error||!profil||profil.role!=="admin"){
+        document.getElementById("message").textContent="Accès refusé.";
+        return;
+    }
+
+    document.getElementById("message").textContent="Bienvenue dans l'administration 👑";
+
+    await Promise.all([
+        chargerUtilisateurs(),
+        chargerCodes(),
+        chargerActualites()
+    ]);
+
+    activerSynchronisation();
+}
+
+async function chargerEmails(){
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    if(!session)return [];
+
+    try{
+        const response=await fetch(
+            "https://fan2clotaire-stats.g-dubois89210.workers.dev/?platform=admin-users",
+            {headers:{"Authorization":"Bearer "+session.access_token}}
+        );
+        const data=await response.json();
+        return data.users||[];
+    }catch(error){
+        console.error("Erreur récupération e-mails :",error);
+        return [];
+    }
+}
+
+/* =====================================================
+   UTILISATEURS
+===================================================== */
+
+function mettreAJourStatistiques(utilisateurs){
+    document.getElementById("total-utilisateurs").textContent=utilisateurs.length;
+    document.getElementById("total-admins").textContent=utilisateurs.filter(u=>u.role==="admin").length;
+    document.getElementById("total-moderateurs").textContent=utilisateurs.filter(u=>u.role==="moderator").length;
+    document.getElementById("total-suspendus").textContent=utilisateurs.filter(u=>u.role==="suspended").length;
+}
+
+async function chargerUtilisateurs(){
+    const utilisateursAuth=await chargerEmails();
+
+    const {data:utilisateurs,error}=await supabaseClient
+        .from("profiles")
+        .select("user_id, username, role, created_at")
+        .order("created_at",{ascending:false});
+
+    if(error){
+        console.error("Erreur utilisateurs :",error);
+        document.getElementById("message").textContent="Erreur lors du chargement des utilisateurs.";
+        return;
+    }
+
+    utilisateursActuels=utilisateurs||[];
+    mettreAJourStatistiques(utilisateursActuels);
+
+    const zone=document.getElementById("liste-utilisateurs");
+    zone.innerHTML="";
+
+    utilisateursActuels.forEach(utilisateur=>{
+        const utilisateurAuth=utilisateursAuth.find(u=>u.id===utilisateur.user_id);
+        const email=utilisateurAuth?.email||"E-mail inconnu";
+
+        const bloc=document.createElement("div");
+        bloc.className="utilisateur";
+
+        const paragraphe=document.createElement("p");
+        paragraphe.innerHTML=
+            "👤 <strong>"+escapeHTML(utilisateur.username||"Sans pseudo")+
+            "</strong> — 📧 "+escapeHTML(email)+
+            " — 🛡️ "+escapeHTML(utilisateur.role);
+
+        const choixRole=document.createElement("select");
+        choixRole.className="choix-role";
+        choixRole.innerHTML=
+            '<option value="user">Utilisateur</option>'+
+            '<option value="moderator">Modérateur</option>'+
+            '<option value="admin">Administrateur</option>'+
+            '<option value="suspended">Suspendu</option>';
+        choixRole.value=utilisateur.role;
+
+        const bouton=document.createElement("button");
+        bouton.type="button";
+        bouton.className="bouton-role";
+        bouton.textContent="Modifier le rôle";
+
+        paragraphe.append(choixRole,bouton);
+        bloc.appendChild(paragraphe);
+        zone.appendChild(bloc);
+
+        bouton.addEventListener("click",async()=>{
+            const {data:{session}}=await supabaseClient.auth.getSession();
+            if(!session){alert("Session expirée.");return;}
+
+            bouton.disabled=true;
+            bouton.textContent="Modification...";
+
+            try{
+                const response=await fetch(
+                    "https://fan2clotaire-stats.g-dubois89210.workers.dev/?platform=admin-role",
+                    {
+                        method:"POST",
+                        headers:{
+                            "Authorization":"Bearer "+session.access_token,
+                            "Content-Type":"application/json"
+                        },
+                        body:JSON.stringify({
+                            user_id:utilisateur.user_id,
+                            role:choixRole.value
+                        })
+                    }
+                );
+
+                const data=await response.json();
+                if(!data.success)alert(data.error||"Impossible de modifier le rôle.");
+                else await chargerUtilisateurs();
+            }catch(error){
+                console.error(error);
+                alert("Erreur lors de la modification.");
+            }finally{
+                bouton.disabled=false;
+                bouton.textContent="Modifier le rôle";
+            }
+        });
+    });
+
+    appliquerRecherche();
+}
+
+function appliquerRecherche(){
+    const recherche=document.getElementById("recherche-utilisateur").value.toLowerCase().trim();
+
+    document.querySelectorAll("#liste-utilisateurs > div").forEach(bloc=>{
+        bloc.style.display=bloc.textContent.toLowerCase().includes(recherche)?"block":"none";
+    });
+}
+
+/* =====================================================
+   CODES CLOCOINS
+===================================================== */
+
+async function chargerCodes(){
+    const zone=document.getElementById("liste-codes");
+    zone.innerHTML='<div class="chargement">Chargement des codes...</div>';
+
+    try{
+        const result=await supabaseClient.rpc("lister_codes");
+        if(result.error)throw result.error;
+        codesActuels=result.data||[];
+        afficherCodes();
+    }catch(error){
+        console.error("Erreur chargement codes :",error);
+        zone.innerHTML='<div class="actualite-vide">❌ Impossible de charger les codes.</div>';
+    }
+}
+
+function afficherCodes(){
+    const zone=document.getElementById("liste-codes");
+    zone.innerHTML="";
+
+    if(!codesActuels.length){
+        zone.innerHTML='<div class="actualite-vide">Aucun code créé pour le moment.</div>';
+        return;
+    }
+
+    codesActuels.forEach(code=>{
+        const carte=document.createElement("div");
+        carte.className="code-card";
+
+        const statutClasse=code.actif?"code-actif":"code-inactif";
+        const statutTexte=code.actif?"🟢 Actif":"🔴 Désactivé";
+        const pourcentage=code.max_utilisations>0?
+            Math.round(code.utilisations/code.max_utilisations*100):0;
+
+        carte.innerHTML=
+            '<div class="code-header">'+
+                '<div class="code-nom">🎟️ '+escapeHTML(code.code)+'</div>'+
+                '<div class="code-statut '+statutClasse+'">'+statutTexte+'</div>'+
+            '</div>'+
+            '<div class="code-infos">'+
+                '<div class="code-info"><strong>'+code.recompense+' 🪙</strong><small>Récompense</small></div>'+
+                '<div class="code-info"><strong>'+code.utilisations+' / '+code.max_utilisations+'</strong><small>Utilisations</small></div>'+
+                '<div class="code-info"><strong>'+pourcentage+'%</strong><small>Utilisé</small></div>'+
+            '</div>'+
+            '<div class="code-actions">'+
+                '<button class="bouton-code '+(code.actif?"bouton-desactiver":"bouton-activer")+'" onclick="changerEtatCode(\''+escapeAttribute(code.code)+'\','+(!code.actif)+')">'+(code.actif?"🔴 Désactiver":"🟢 Activer")+'</button>'+
+                '<button class="bouton-code bouton-modifier" onclick="modifierRecompense(\''+escapeAttribute(code.code)+'\','+code.recompense+')">🪙 Récompense</button>'+
+                '<button class="bouton-code bouton-modifier" onclick="modifierLimite(\''+escapeAttribute(code.code)+'\','+code.max_utilisations+')">🔢 Limite</button>'+
+                '<button class="bouton-code bouton-supprimer" onclick="supprimerCode(\''+escapeAttribute(code.code)+'\')">🗑️ Supprimer</button>'+
+            '</div>';
+
+        zone.appendChild(carte);
+    });
+}
+
+async function creerNouveauCode(){
+    const inputCode=document.getElementById("nouveau-code");
+    const inputRecompense=document.getElementById("nouvelle-recompense");
+    const inputLimite=document.getElementById("nouvelle-limite");
+
+    const code=inputCode.value.trim().toUpperCase();
+    const recompense=parseInt(inputRecompense.value,10);
+    const limite=parseInt(inputLimite.value,10);
+
+    if(!code){alert("Entre un code.");return;}
+    if(!Number.isInteger(recompense)||recompense<=0){alert("La récompense doit être supérieure à 0.");return;}
+    if(!Number.isInteger(limite)||limite<=0){alert("La limite doit être supérieure à 0.");return;}
+
+    try{
+        const result=await supabaseClient.rpc("creer_code",{
+            code_param:code,
+            recompense_param:recompense,
+            max_utilisations_param:limite
+        });
+        if(result.error)throw result.error;
+
+        inputCode.value="";
+        inputRecompense.value="";
+        inputLimite.value="";
+        alert("✅ Code "+code+" créé !");
+        await chargerCodes();
+    }catch(error){
+        console.error(error);
+        alert("❌ "+getErreurCode(error));
+    }
+}
+
+async function changerEtatCode(code,nouvelEtat){
+    if(!confirm("Voulez-vous vraiment "+(nouvelEtat?"activer":"désactiver")+" le code "+code+" ?"))return;
+
+    try{
+        const result=await supabaseClient.rpc("modifier_code",{
+            code_param:code,
+            actif_param:nouvelEtat
+        });
+        if(result.error)throw result.error;
+        await chargerCodes();
+    }catch(error){
+        console.error(error);
+        alert("❌ "+getErreurCode(error));
+    }
+}
+
+async function modifierRecompense(code,ancienneValeur){
+    const valeur=prompt("Nouvelle récompense en Clocoins :",ancienneValeur);
+    if(valeur===null)return;
+
+    const recompense=parseInt(valeur,10);
+    if(!Number.isInteger(recompense)||recompense<=0){alert("Récompense invalide.");return;}
+
+    try{
+        const result=await supabaseClient.rpc("modifier_recompense_code",{
+            code_param:code,
+            nouvelle_recompense:recompense
+        });
+        if(result.error)throw result.error;
+        await chargerCodes();
+    }catch(error){
+        console.error(error);
+        alert("❌ "+getErreurCode(error));
+    }
+}
+
+async function modifierLimite(code,ancienneValeur){
+    const valeur=prompt("Nouvelle limite d'utilisations :",ancienneValeur);
+    if(valeur===null)return;
+
+    const limite=parseInt(valeur,10);
+    if(!Number.isInteger(limite)||limite<=0){alert("Limite invalide.");return;}
+
+    try{
+        const result=await supabaseClient.rpc("modifier_limite_code",{
+            code_param:code,
+            nouvelle_limite:limite
+        });
+        if(result.error)throw result.error;
+        await chargerCodes();
+    }catch(error){
+        console.error(error);
+        alert("❌ "+getErreurCode(error));
+    }
+}
+
+async function supprimerCode(code){
+    if(!confirm("⚠️ Voulez-vous vraiment supprimer le code "+code+" ?\n\nCette action est définitive."))return;
+
+    try{
+        const result=await supabaseClient.rpc("supprimer_code",{code_param:code});
+        if(result.error)throw result.error;
+        alert("🗑️ Code supprimé.");
+        await chargerCodes();
+    }catch(error){
+        console.error(error);
+        alert("❌ "+getErreurCode(error));
+    }
+}
+
+function getErreurCode(error){
+    const message=error?.message||"";
+    if(message.includes("Ce code existe déjà"))return "Ce code existe déjà.";
+    if(message.includes("Accès refusé"))return "Accès refusé.";
+    return message||"Une erreur est survenue.";
+}
+
+/* =====================================================
+   ACTUALITÉS
+===================================================== */
+
+async function chargerActualites(){
+    const zone=document.getElementById("liste-actualites");
+    zone.innerHTML='<div class="chargement">Chargement des actualités...</div>';
+
+    try{
+        const {data,error}=await supabaseClient
+            .from("actualites")
+            .select("*")
+            .order("created_at",{ascending:false});
+
+        if(error)throw error;
+
+        actualitesActuelles=data||[];
+        afficherActualites();
+    }catch(error){
+        console.error("Erreur chargement actualités :",error);
+        zone.innerHTML='<div class="actualite-vide">❌ Impossible de charger les actualités. Vérifie la table et les politiques RLS.</div>';
+    }
+}
+
+function afficherActualites(){
+    const zone=document.getElementById("liste-actualites");
+    zone.innerHTML="";
+
+    if(!actualitesActuelles.length){
+        zone.innerHTML='<div class="actualite-vide">Aucune actualité pour le moment. Tu peux en créer une ci-dessus !</div>';
+        return;
+    }
+
+    actualitesActuelles.forEach(actualite=>{
+        const carte=document.createElement("article");
+        carte.className="actualite-card";
+
+        const dateCreation=new Date(actualite.created_at).toLocaleString("fr-FR");
+        const dateModification=new Date(actualite.updated_at).toLocaleString("fr-FR");
+
+        carte.innerHTML=
+            '<div class="actualite-header">'+
+                '<div class="actualite-titre">'+escapeHTML(actualite.titre)+'</div>'+
+                '<strong class="'+(actualite.publiee?"actualite-publiee":"actualite-masquee")+'">'+
+                    (actualite.publiee?"🟢 Publiée":"🔴 Masquée")+
+                '</strong>'+
+            '</div>'+
+            '<div class="actualite-contenu">'+escapeHTML(actualite.contenu)+'</div>'+
+            '<div class="actualite-date">Créée le '+escapeHTML(dateCreation)+'</div>'+
+            '<div class="actualite-date">Modifiée le '+escapeHTML(dateModification)+'</div>'+
+            '<div class="actualite-actions">'+
+                '<button class="bouton-modifier" onclick="modifierActualite(\''+actualite.id+'\')">✏️ Modifier</button>'+
+                '<button class="bouton-desactiver" onclick="changerVisibiliteActualite(\''+actualite.id+'\','+(!actualite.publiee)+')">'+
+                    (actualite.publiee?"🙈 Masquer":"📢 Publier")+
+                '</button>'+
+                '<button class="bouton-supprimer" onclick="supprimerActualite(\''+actualite.id+'\')">🗑️ Supprimer</button>'+
+            '</div>';
+
+        zone.appendChild(carte);
+    });
+}
+
+async function enregistrerActualite(){
+    const id=document.getElementById("actualite-id").value;
+    const titre=document.getElementById("actualite-titre").value.trim();
+    const contenu=document.getElementById("actualite-contenu").value.trim();
+    const bouton=document.getElementById("bouton-enregistrer-actualite");
+
+    if(!titre){alert("Entre un titre pour l'actualité.");return;}
+    if(!contenu){alert("Entre le contenu de l'actualité.");return;}
+
+    bouton.disabled=true;
+    bouton.textContent="Enregistrement...";
+
+    try{
+        let result;
+
+        if(id){
+            result=await supabaseClient
+                .from("actualites")
+                .update({titre,contenu})
+                .eq("id",id);
+        }else{
+            result=await supabaseClient
+                .from("actualites")
+                .insert({titre,contenu,publiee:false});
+        }
+
+        if(result.error)throw result.error;
+
+        annulerModificationActualite();
+        await chargerActualites();
+
+        alert(id?"✅ Actualité modifiée.":"✅ Actualité enregistrée en brouillon. Tu peux la publier depuis sa carte.");
+    }catch(error){
+        console.error("Erreur enregistrement actualité :",error);
+        alert("❌ Impossible d'enregistrer l'actualité : "+(error.message||"Erreur inconnue."));
+    }finally{
+        bouton.disabled=false;
+        bouton.textContent="🚀 Publier l'actualité";
+    }
+}
+
+function modifierActualite(id){
+    const actualite=actualitesActuelles.find(a=>a.id===id);
+    if(!actualite)return;
+
+    document.getElementById("actualite-id").value=actualite.id;
+    document.getElementById("actualite-titre").value=actualite.titre;
+    document.getElementById("actualite-contenu").value=actualite.contenu;
+    document.getElementById("titre-formulaire-actualite").textContent="✏️ Modifier une actualité";
+    document.getElementById("bouton-enregistrer-actualite").textContent="💾 Enregistrer les modifications";
+    document.getElementById("bouton-annuler-actualite").style.display="inline-block";
+
+    document.getElementById("titre-formulaire-actualite").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function annulerModificationActualite(){
+    document.getElementById("actualite-id").value="";
+    document.getElementById("actualite-titre").value="";
+    document.getElementById("actualite-contenu").value="";
+    document.getElementById("titre-formulaire-actualite").textContent="➕ Créer une actualité";
+    document.getElementById("bouton-enregistrer-actualite").textContent="🚀 Publier l'actualité";
+    document.getElementById("bouton-annuler-actualite").style.display="none";
+}
+
+async function changerVisibiliteActualite(id,nouvelEtat){
+    const actualite=actualitesActuelles.find(a=>a.id===id);
+    if(!actualite)return;
+
+    const action=nouvelEtat?"publier":"masquer";
+    if(!confirm("Voulez-vous vraiment "+action+" cette actualité ?"))return;
+
+    try{
+        const {error}=await supabaseClient
+            .from("actualites")
+            .update({publiee:nouvelEtat})
+            .eq("id",id);
+
+        if(error)throw error;
+        await chargerActualites();
+    }catch(error){
+        console.error("Erreur visibilité actualité :",error);
+        alert("❌ Impossible de modifier la visibilité : "+(error.message||"Erreur inconnue."));
+    }
+}
+
+async function supprimerActualite(id){
+    if(!confirm("⚠️ Supprimer définitivement cette actualité ?"))return;
+
+    try{
+        const {error}=await supabaseClient
+            .from("actualites")
+            .delete()
+            .eq("id",id);
+
+        if(error)throw error;
+
+        if(document.getElementById("actualite-id").value===id){
+            annulerModificationActualite();
+        }
+
+        await chargerActualites();
+        alert("🗑️ Actualité supprimée.");
+    }catch(error){
+        console.error("Erreur suppression actualité :",error);
+        alert("❌ Impossible de supprimer l'actualité : "+(error.message||"Erreur inconnue."));
+    }
+}
+
+/* =====================================================
+   SÉCURITÉ AFFICHAGE
+===================================================== */
+
+function escapeHTML(value){
+    const div=document.createElement("div");
+    div.textContent=value===null||value===undefined?"":String(value);
+    return div.innerHTML;
+}
+
+function escapeAttribute(value){
+    return String(value).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+}
+
+/* =====================================================
+   SYNCHRONISATION EN DIRECT
+===================================================== */
+
+function activerSynchronisation(){
+    supabaseClient
+        .channel("admin-profiles-live")
+        .on("postgres_changes",{
+            event:"*",
+            schema:"public",
+            table:"profiles"
+        },()=>{
+            chargerUtilisateurs();
+        })
+        .subscribe(status=>{
+            console.log("Synchronisation profils :",status);
+        });
+
+    synchronisationActualites=supabaseClient
+        .channel("admin-actualites-live")
+        .on("postgres_changes",{
+            event:"*",
+            schema:"public",
+            table:"actualites"
+        },()=>{
+            chargerActualites();
+        })
+        .subscribe(status=>{
+            console.log("Synchronisation actualités :",status);
+        });
+}
+
+/* =====================================================
+   ÉVÉNEMENTS
+===================================================== */
+
+document.getElementById("recherche-utilisateur")
+    .addEventListener("input",appliquerRecherche);
+
+verifierAdmin();
+</script>
+
+</body>
+</html>
